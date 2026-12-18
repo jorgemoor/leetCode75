@@ -12,10 +12,10 @@ public class main {
         int[] y = {2,4,6};
         int[][] grid = {{3,1,2,2}, {1,4,4,5}, {2,4,2,2}, {2,4,2,2}};
         int extraCandies = 3;
-        String word1 = "abcd", word2 = "pq";
+        String word1 = "the sky is blue", word2 = "pq";
 
         long inicio = System.currentTimeMillis();
-        System.out.println(kidsWithCandies.kwc(candies, extraCandies));
+        System.out.println(reverseWordsString.rws(word1));
         long fin = System.currentTimeMillis();
         System.out.println("Tiempo de Ejecucicon: " + (fin - inicio) + "ms");
 

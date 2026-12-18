@@ -2,20 +2,36 @@ package arraystring;
 
 public class reverseWordsString {
     public static String rws(String s) {
-        int j = s.length() - 1;
-        int b = 0;
-        StringBuilder a = new StringBuilder();
-        for(int i = s.length() - 1; i >= 0; i--){
-            if(s.charAt(i) == ' ' && i<j){
-                a.append(s.substring(i + 1, j + 1));
-                a.append(' ');
-                while (i >= 0 && s.charAt(i) == ' '){
-                    i--;
-                }
-                j = i;
+        char[] str = s.toCharArray();
+        int n = str.length;
+        reverse(str, 0, n - 1);
+        int i = 0;
+        int l = 0;
+        int r = 0;
+        while (i < n) {
+            while (i < n && str[i] != ' ') {
+                str[r++] = str[i++];
             }
+            while (l < r) {
+                reverse(str, l, r - 1);
+                if (r < n)
+                    str[r] = ' ';
+                r++;
+                l = r;
+            }
+            i++;
         }
-        a.append(s.substring(0, j + 1));
-        return a.toString().trim();
+        return new String(str, 0, r - 1);
+
+    }
+
+    static void reverse(char[] ch, int i, int j) {
+        while (i < j) {
+            char temp = ch[i];
+            ch[i] = ch[j];
+            ch[j] = temp;
+            i++;
+            j--;
+        }
     }
 }
